@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Five Star Enterprises Management</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .navbar-brand i {
+            margin-right: 0.5rem;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            margin: 0 0.25rem;
+            padding: 0.5rem 1rem !important;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            padding: 2rem 0;
+        }
+        
+        h1 {
+            color: #2d3748;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+            background: white;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        .stat-card.primary::before { background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); }
+        .stat-card.success::before { background: linear-gradient(180deg, #11998e 0%, #38ef7d 100%); }
+        .stat-card.warning::before { background: linear-gradient(180deg, #f093fb 0%, #f5576c 100%); }
+        .stat-card.info::before { background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%); }
+        
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .stat-card:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+        
+        .stat-card .card-body {
+            padding: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-card .card-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-card.success h2 {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-card.warning h2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-card.info h2 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .btn {
+            border-radius: 10px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+        
+        .btn-outline-primary:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+        }
+        
+        .dropdown-menu {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-top: 0.25rem;
+        }
+        
+        .dropdown-item {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            border: none;
+            box-shadow: 0 4px 15px rgba(17, 153, 142, 0.4);
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(17, 153, 142, 0.5);
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+            color: white;
+        }
+        
+        .btn-info:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 172, 254, 0.5);
+            color: white;
+        }
+        
+        .selected-customer {
+            background: #e7f3ff;
+            padding: 0.5rem;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        input[type="file"]::file-selector-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            margin-right: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="file"]::file-selector-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-star-fill"></i> Five Star Enterprises
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/customers">
+                    <i class="bi bi-people"></i> Customers
+                </a>
+                <a class="nav-link" href="/tickets">
+                    <i class="bi bi-ticket"></i> Tickets
+                </a>
+                <a class="nav-link" href="/transaction-history">
+                    <i class="bi bi-receipt"></i> Transaction History
+                </a>
+                <a class="nav-link" href="#" onclick="logout()">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1><i class="bi bi-speedometer2"></i> Dashboard</h1>
+        
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card primary">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted">
+                            <i class="bi bi-people"></i> Total Customers
+                        </h5>
+                        <h2 class="mb-0" id="totalCustomers">-</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card success">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted">
+                            <i class="bi bi-cash-stack"></i> Total Revenue
+                        </h5>
+                        <h2 class="mb-0" id="totalRevenue">-</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card warning">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted">
+                            <i class="bi bi-clock-history"></i> Pending Payments
+                        </h5>
+                        <div class="mb-2">
+                            <small class="text-muted">Purchase: </small>
+                            <strong id="pendingPurchase">₹0</strong>
+                        </div>
+                        <div>
+                            <small class="text-muted">Sale: </small>
+                            <strong id="pendingSale">₹0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card info">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted">
+                            <i class="bi bi-calendar-day"></i> Today's Payments
+                        </h5>
+                        <h2 class="mb-0" id="todayPayments">-</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Future Passengers Section -->
+        <div class="row g-4 mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-airplane"></i> Upcoming Travelers (Future Travel Dates)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="futurePassengersContainer" style="max-height: 400px; overflow-y: auto;">
+                            <div class="text-center text-muted py-4">
+                                <p><i class="bi bi-hourglass-split"></i> Loading passengers...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Customers Section -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Pending Purchase Payments</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="pendingPurchaseContainer" style="max-height: 400px; overflow-y: auto;">
+                            <div class="text-center text-muted py-4">
+                                <p><i class="bi bi-hourglass-split"></i> Loading pending purchases...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Pending Sale Payments</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="pendingSaleContainer" style="max-height: 400px; overflow-y: auto;">
+                            <div class="text-center text-muted py-4">
+                                <p><i class="bi bi-hourglass-split"></i> Loading pending sales...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-person-plus"></i> Quick Add Customer</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="quickCustomerForm">
+                            <div class="mb-2">
+                                <label class="form-label fw-bold small">Full Name *</label>
+                                <input type="text" class="form-control form-control-sm" id="quickCustomerName" required>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label fw-bold small">Phone</label>
+                                <input type="tel" class="form-control form-control-sm" id="quickCustomerPhone">
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label fw-bold small">Email</label>
+                                <input type="email" class="form-control form-control-sm" id="quickCustomerEmail">
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label fw-bold small">Passport No</label>
+                                <input type="text" class="form-control form-control-sm" id="quickCustomerPassport">
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label fw-bold small">Notes</label>
+                                <textarea class="form-control form-control-sm" id="quickCustomerNotes" rows="2"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm w-100">
+                                <i class="bi bi-plus-circle"></i> Add Customer
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-cash-stack"></i> Quick Add Transaction</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="quickTransactionForm">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Search Customer *</label>
+                                <div class="position-relative">
+                                    <input type="text" class="form-control" id="customerSearch" placeholder="Type customer name, phone, or email..." autocomplete="off" required>
+                                    <div id="customerDropdown" class="dropdown-menu w-100" style="max-height: 200px; overflow-y: auto; display: none;">
+                                        <!-- Customer results will appear here -->
+                                    </div>
+                                </div>
+                                <input type="hidden" id="selectedCustomerId">
+                                <small id="selectedCustomerName" class="text-muted d-none"></small>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Type *</label>
+                                    <select class="form-select" id="quickTransactionType" required>
+                                        <option value="sale">Sale (Payment Received)</option>
+                                        <option value="purchase">Purchase (Payment Made)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Amount *</label>
+                                    <input type="number" class="form-control" id="quickTransactionAmount" step="0.01" min="0.01" placeholder="0.00" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Payment Mode *</label>
+                                    <select class="form-select" id="quickPaymentMode" required>
+                                        <option value="cash">Cash</option>
+                                        <option value="UPI">UPI</option>
+                                        <option value="bank">Bank Transfer</option>
+                                        <option value="card">Card</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Payment Status</label>
+                                    <select class="form-select" id="quickPaymentStatus">
+                                        <option value="pending">Pending</option>
+                                        <option value="completed">Completed</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Date *</label>
+                                    <input type="date" class="form-control" id="quickTransactionDate" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Remarks</label>
+                                <textarea class="form-control" id="quickTransactionRemarks" rows="2" placeholder="Optional remarks..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="bi bi-check-circle"></i> Add Transaction
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-upload"></i> Quick Upload Document</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="quickDocumentForm">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Search Customer *</label>
+                                <div class="position-relative">
+                                    <input type="text" class="form-control" id="documentCustomerSearch" placeholder="Type customer name, phone, or email..." autocomplete="off" required>
+                                    <div id="documentCustomerDropdown" class="dropdown-menu w-100" style="max-height: 200px; overflow-y: auto; display: none;">
+                                        <!-- Customer results will appear here -->
+                                    </div>
+                                </div>
+                                <input type="hidden" id="selectedDocumentCustomerId">
+                                <small id="selectedDocumentCustomerName" class="text-muted d-none"></small>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Select File *</label>
+                                <input type="file" class="form-control" id="quickDocumentFile" required>
+                                <small class="text-muted">Max size: 10MB. Allowed: Images, PDF, Office documents</small>
+                            </div>
+                            <button type="submit" class="btn btn-info w-100">
+                                <i class="bi bi-upload"></i> Upload Document
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check authentication
+        fetch('/api/auth/status')
+            .then(res => {
+                if (!res.ok) window.location.href = '/login';
+            })
+            .catch(() => window.location.href = '/login');
+
+        // Load dashboard stats
+        async function loadDashboard() {
+            try {
+                const response = await fetch('/api/dashboard');
+                const data = await response.json();
+                
+                animateValue('totalCustomers', 0, data.totalCustomers || 0, 1000);
+                animateValue('totalRevenue', 0, data.totalRevenue || 0, 1000, true);
+                animateValue('todayPayments', 0, data.todayPayments || 0, 1000, true);
+                
+                // Handle pending payments (new structure)
+                if (data.totalPending && typeof data.totalPending === 'object') {
+                    animateValue('pendingPurchase', 0, data.totalPending.purchase || 0, 1000, true);
+                    animateValue('pendingSale', 0, data.totalPending.sale || 0, 1000, true);
+                } else {
+                    // Fallback for old structure
+                    animateValue('pendingPurchase', 0, 0, 1000, true);
+                    animateValue('pendingSale', 0, 0, 1000, true);
+                }
+
+                // Also load future passengers
+                loadFuturePassengers();
+                loadPendingCustomers();
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        function animateValue(id, start, end, duration, isCurrency = false) {
+            const element = document.getElementById(id);
+            const range = end - start;
+            const increment = range / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+                    current = end;
+                    clearInterval(timer);
+                }
+                element.textContent = isCurrency ? formatCurrency(current) : Math.floor(current);
+            }, 16);
+        }
+
+        function formatCurrency(amount) {
+            return '₹' + parseFloat(amount).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // Load and display future passengers
+        async function loadFuturePassengers() {
+            try {
+                const response = await fetch('/api/dashboard/future-passengers');
+                const passengers = await response.json();
+                const container = document.getElementById('futurePassengersContainer');
+
+                if (!passengers || passengers.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center text-muted py-4">
+                            <p><i class="bi bi-info-circle"></i> No upcoming travelers found</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = `
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th><i class="bi bi-person"></i> Passenger Name</th>
+                                    <th><i class="bi bi-person-badge"></i> Type</th>
+                                    <th><i class="bi bi-calendar"></i> Travel Date</th>
+                                    <th><i class="bi bi-ticket"></i> Ticket</th>
+                                    <th><i class="bi bi-person-check"></i> Customer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+
+                passengers.forEach(p => {
+                    const travelDate = new Date(p.travelDate);
+                    const dateStr = travelDate.toLocaleDateString('en-IN', { 
+                        year: 'numeric', 
+                        month: 'short', 
+                        day: 'numeric' 
+                    });
+                    const daysUntilTravel = Math.ceil((travelDate - new Date()) / (1000 * 60 * 60 * 24));
+                    const badgeClass = daysUntilTravel <= 7 ? 'bg-danger' : daysUntilTravel <= 14 ? 'bg-warning' : 'bg-info';
+
+                    html += `
+                        <tr>
+                            <td><strong>${p.name}</strong></td>
+                            <td><span class="badge bg-secondary">${p.type}</span></td>
+                            <td>
+                                <span>${dateStr}</span>
+                                <small class="d-block text-muted">${daysUntilTravel} days away</small>
+                            </td>
+                            <td><a href="/tickets" class="text-decoration-none">${p.ticketTitle}</a></td>
+                            <td><a href="/customers" class="text-decoration-none">${p.customerName}</a></td>
+                        </tr>
+                    `;
+                });
+
+                html += `
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+
+                container.innerHTML = html;
+            } catch (error) {
+                console.error('Error loading future passengers:', error);
+                document.getElementById('futurePassengersContainer').innerHTML = `
+                    <div class="alert alert-danger mb-0">
+                        <i class="bi bi-exclamation-triangle"></i> Error loading upcoming travelers
+                    </div>
+                `;
+            }
+        }
+
+        // Load and display pending customers
+        async function loadPendingCustomers() {
+            try {
+                const [pendingPurchasesRes, pendingSalesRes] = await Promise.all([
+                    fetch('/api/dashboard/pending-purchases'),
+                    fetch('/api/dashboard/pending-sales')
+                ]);
+                
+                const pendingPurchases = await pendingPurchasesRes.json();
+                const pendingSales = await pendingSalesRes.json();
+                
+                displayPendingPurchases(pendingPurchases);
+                displayPendingSales(pendingSales);
+            } catch (error) {
+                console.error('Error loading pending customers:', error);
+                document.getElementById('pendingPurchaseContainer').innerHTML = `
+                    <div class="alert alert-danger mb-0">
+                        <i class="bi bi-exclamation-triangle"></i> Error loading pending purchases
+                    </div>
+                `;
+                document.getElementById('pendingSaleContainer').innerHTML = `
+                    <div class="alert alert-danger mb-0">
+                        <i class="bi bi-exclamation-triangle"></i> Error loading pending sales
+                    </div>
+                `;
+            }
+        }
+
+        function displayPendingPurchases(transactions) {
+            const container = document.getElementById('pendingPurchaseContainer');
+            
+            if (!transactions || transactions.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-check-circle"></i>
+                        <p class="mb-0">No pending purchase payments</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = transactions.map(transaction => `
+                <div class="border-bottom pb-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1">${transaction.customer_name}</h6>
+                            <small class="text-muted">
+                                ${transaction.phone ? transaction.phone + ' • ' : ''}
+                                ${transaction.email || ''}
+                            </small>
+                        </div>
+                        <div class="text-end">
+                            <strong class="text-danger">₹${parseFloat(transaction.amount).toFixed(2)}</strong>
+                            <div><small class="text-muted">${new Date(transaction.date).toLocaleDateString()}</small></div>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <small class="text-muted">
+                            <i class="bi bi-credit-card"></i> ${transaction.payment_mode || 'N/A'}
+                            ${transaction.remarks ? ' • ' + transaction.remarks : ''}
+                        </small>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function displayPendingSales(transactions) {
+            const container = document.getElementById('pendingSaleContainer');
+            
+            if (!transactions || transactions.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-check-circle"></i>
+                        <p class="mb-0">No pending sale payments</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = transactions.map(transaction => `
+                <div class="border-bottom pb-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1">${transaction.customer_name}</h6>
+                            <small class="text-muted">
+                                ${transaction.phone ? transaction.phone + ' • ' : ''}
+                                ${transaction.email || ''}
+                            </small>
+                        </div>
+                        <div class="text-end">
+                            <strong class="text-success">₹${parseFloat(transaction.amount).toFixed(2)}</strong>
+                            <div><small class="text-muted">${new Date(transaction.date).toLocaleDateString()}</small></div>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <small class="text-muted">
+                            <i class="bi bi-credit-card"></i> ${transaction.payment_mode || 'N/A'}
+                            ${transaction.remarks ? ' • ' + transaction.remarks : ''}
+                        </small>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function logout() {
+            try {
+                await fetch('/api/logout', { method: 'POST' });
+                window.location.href = '/login';
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+
+        // Customer search functionality
+        let allCustomers = [];
+        let selectedCustomer = null;
+        let selectedDocumentCustomer = null;
+        let selectedTicketCustomer = null;
+
+        async function loadCustomers() {
+            try {
+                const response = await fetch('/api/customers');
+                allCustomers = await response.json();
+            } catch (error) {
+                console.error('Error loading customers:', error);
+            }
+        }
+
+        const customerSearch = document.getElementById('customerSearch');
+        const customerDropdown = document.getElementById('customerDropdown');
+        const selectedCustomerId = document.getElementById('selectedCustomerId');
+        const selectedCustomerName = document.getElementById('selectedCustomerName');
+
+        customerSearch.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            
+            if (searchTerm.length < 2) {
+                customerDropdown.style.display = 'none';
+                selectedCustomerId.value = '';
+                selectedCustomer = null;
+                selectedCustomerName.classList.add('d-none');
+                return;
+            }
+
+            const filtered = allCustomers.filter(c => 
+                c.full_name.toLowerCase().includes(searchTerm) ||
+                (c.phone && c.phone.includes(searchTerm)) ||
+                (c.email && c.email.toLowerCase().includes(searchTerm))
+            );
+
+            if (filtered.length === 0) {
+                customerDropdown.innerHTML = '<div class="dropdown-item text-muted">No customers found</div>';
+                customerDropdown.style.display = 'block';
+                return;
+            }
+
+            customerDropdown.innerHTML = filtered.slice(0, 5).map(customer => `
+                <div class="dropdown-item" onclick="selectCustomer(${customer.id}, '${customer.full_name.replace(/'/g, "\\'")}')">
+                    <strong>${customer.full_name}</strong><br>
+                    <small class="text-muted">${customer.phone || 'No phone'} | ${customer.email || 'No email'}</small>
+                </div>
+            `).join('');
+
+            customerDropdown.style.display = 'block';
+        });
+
+        function selectCustomer(id, name) {
+            selectedCustomer = { id, name };
+            selectedCustomerId.value = id;
+            customerSearch.value = name;
+            customerDropdown.style.display = 'none';
+            selectedCustomerName.innerHTML = `<i class="bi bi-check-circle text-success"></i> Selected: <strong>${name}</strong>`;
+            selectedCustomerName.classList.remove('d-none');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!customerSearch.contains(e.target) && !customerDropdown.contains(e.target)) {
+                customerDropdown.style.display = 'none';
+            }
+        });
+
+        // Quick transaction form
+        document.getElementById('quickTransactionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!selectedCustomerId.value) {
+                alert('Please select a customer first');
+                return;
+            }
+
+            const form = e.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Adding...';
+
+            const data = {
+                amount: parseFloat(document.getElementById('quickTransactionAmount').value),
+                type: document.getElementById('quickTransactionType').value,
+                payment_mode: document.getElementById('quickPaymentMode').value,
+                payment_status: document.getElementById('quickPaymentStatus') ? document.getElementById('quickPaymentStatus').value : 'pending',
+                date: document.getElementById('quickTransactionDate').value,
+                remarks: document.getElementById('quickTransactionRemarks').value || null
+            };
+
+            try {
+                const response = await fetch(`/api/customers/${selectedCustomerId.value}/transactions`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    submitBtn.innerHTML = '<i class="bi bi-check-circle"></i> Success!';
+                    submitBtn.classList.remove('btn-success');
+                    submitBtn.classList.add('btn-success');
+                    
+                    // Reset form
+                    setTimeout(() => {
+                        form.reset();
+                        selectedCustomerId.value = '';
+                        customerSearch.value = '';
+                        selectedCustomerName.classList.add('d-none');
+                        selectedCustomer = null;
+                        document.getElementById('quickTransactionDate').value = new Date().toISOString().split('T')[0];
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        
+                        // Reload dashboard stats
+                        loadDashboard();
+                    }, 1500);
+                } else {
+                    const error = await response.json();
+                    alert('Error: ' + (error.error || 'Failed to add transaction'));
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            } catch (error) {
+                alert('Error adding transaction: ' + error.message);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        });
+
+        // Set today's date as default
+        document.getElementById('quickTransactionDate').value = new Date().toISOString().split('T')[0];
+
+        // Document upload customer search functionality
+        const documentCustomerSearch = document.getElementById('documentCustomerSearch');
+        const documentCustomerDropdown = document.getElementById('documentCustomerDropdown');
+        const selectedDocumentCustomerId = document.getElementById('selectedDocumentCustomerId');
+        const selectedDocumentCustomerName = document.getElementById('selectedDocumentCustomerName');
+
+        documentCustomerSearch.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            
+            if (searchTerm.length < 2) {
+                documentCustomerDropdown.style.display = 'none';
+                selectedDocumentCustomerId.value = '';
+                selectedDocumentCustomer = null;
+                selectedDocumentCustomerName.classList.add('d-none');
+                return;
+            }
+
+            const filtered = allCustomers.filter(c => 
+                c.full_name.toLowerCase().includes(searchTerm) ||
+                (c.phone && c.phone.includes(searchTerm)) ||
+                (c.email && c.email.toLowerCase().includes(searchTerm))
+            );
+
+            if (filtered.length === 0) {
+                documentCustomerDropdown.innerHTML = '<div class="dropdown-item text-muted">No customers found</div>';
+                documentCustomerDropdown.style.display = 'block';
+                return;
+            }
+
+            documentCustomerDropdown.innerHTML = filtered.slice(0, 5).map(customer => `
+                <div class="dropdown-item" onclick="selectDocumentCustomer(${customer.id}, '${customer.full_name.replace(/'/g, "\\'")}')">
+                    <strong>${customer.full_name}</strong><br>
+                    <small class="text-muted">${customer.phone || 'No phone'} | ${customer.email || 'No email'}</small>
+                </div>
+            `).join('');
+
+            documentCustomerDropdown.style.display = 'block';
+        });
+
+        function selectDocumentCustomer(id, name) {
+            selectedDocumentCustomer = { id, name };
+            selectedDocumentCustomerId.value = id;
+            documentCustomerSearch.value = name;
+            documentCustomerDropdown.style.display = 'none';
+            selectedDocumentCustomerName.innerHTML = `<i class="bi bi-check-circle text-success"></i> Selected: <strong>${name}</strong>`;
+            selectedDocumentCustomerName.classList.remove('d-none');
+        }
+
+        // Document upload form
+        document.getElementById('quickDocumentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!selectedDocumentCustomerId.value) {
+                alert('Please select a customer first');
+                return;
+            }
+
+            const fileInput = document.getElementById('quickDocumentFile');
+            if (!fileInput.files[0]) {
+                alert('Please select a file to upload');
+                return;
+            }
+
+            const form = e.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Uploading...';
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            try {
+                const response = await fetch(`/api/customers/${selectedDocumentCustomerId.value}/documents`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    submitBtn.innerHTML = '<i class="bi bi-check-circle"></i> Uploaded!';
+                    submitBtn.classList.remove('btn-info');
+                    submitBtn.classList.add('btn-success');
+                    
+                    // Reset form
+                    setTimeout(() => {
+                        form.reset();
+                        selectedDocumentCustomerId.value = '';
+                        documentCustomerSearch.value = '';
+                        selectedDocumentCustomerName.classList.add('d-none');
+                        selectedDocumentCustomer = null;
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.classList.remove('btn-success');
+                        submitBtn.classList.add('btn-info');
+                        submitBtn.disabled = false;
+                    }, 1500);
+                } else {
+                    const error = await response.json();
+                    alert('Error: ' + (error.error || 'Failed to upload document'));
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            } catch (error) {
+                alert('Error uploading document: ' + error.message);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        });
+
+        // Close document customer dropdown when clicking outside
+
+        // Quick customer form
+        document.getElementById('quickCustomerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const form = e.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Adding...';
+
+            const data = {
+                full_name: document.getElementById('quickCustomerName').value,
+                phone: document.getElementById('quickCustomerPhone').value,
+                email: document.getElementById('quickCustomerEmail').value,
+                passport_no: document.getElementById('quickCustomerPassport').value,
+                notes: document.getElementById('quickCustomerNotes').value
+            };
+
+            try {
+                const response = await fetch('/api/customers', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    submitBtn.innerHTML = '<i class="bi bi-check-circle"></i> Success!';
+                    submitBtn.classList.remove('btn-primary');
+                    submitBtn.classList.add('btn-success');
+                    
+                    // Reset form
+                    setTimeout(() => {
+                        form.reset();
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.classList.remove('btn-success');
+                        submitBtn.classList.add('btn-primary');
+                        submitBtn.disabled = false;
+                        // Reload dashboard stats since customer count changed
+                        loadDashboard();
+                    }, 1500);
+                } else {
+                    const error = await response.json();
+                    alert('Error: ' + (error.error || 'Failed to add customer'));
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            } catch (error) {
+                alert('Error adding customer: ' + error.message);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        });
+
+        // Load customers and dashboard
+        loadCustomers();
+        loadDashboard();
+    </script>
+</body>
+</html>

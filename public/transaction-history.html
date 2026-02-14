@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History - Five Star Enterprises Management</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            margin: 0 0.25rem;
+            padding: 0.5rem 1rem !important;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            padding: 2rem 0;
+        }
+        
+        h1 {
+            color: #2d3748;
+            font-weight: 700;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .form-control {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+        }
+        
+        .btn {
+            border-radius: 10px;
+            padding: 0.6rem 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.875rem;
+        }
+        
+        .table {
+            margin-bottom: 0;
+        }
+        
+        .table thead th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .table tbody tr:hover {
+            background: #f8f9fa;
+            transform: scale(1.01);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+        }
+        
+        .badge {
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .text-success {
+            color: #28a745 !important;
+        }
+        
+        .text-danger {
+            color: #dc3545 !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-star-fill"></i> Five Star Enterprises
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+                <a class="nav-link" href="/customers">
+                    <i class="bi bi-people"></i> Customers
+                </a>
+                <a class="nav-link" href="/tickets">
+                    <i class="bi bi-ticket"></i> Tickets
+                </a>
+                <a class="nav-link" href="/transaction-history">
+                    <i class="bi bi-receipt"></i> Transaction History
+                </a>
+                <a class="nav-link" href="#" onclick="logout()">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="bi bi-receipt"></i> Transaction History</h1>
+            <div>
+                <button class="btn btn-outline-secondary me-2" onclick="exportTransactionsCSV()"><i class="bi bi-download"></i> Export CSV</button>
+                <button class="btn btn-outline-secondary me-2" onclick="printTransactions()"><i class="bi bi-printer"></i> Print</button>
+                <button class="btn btn-outline-secondary me-2" onclick="exportAllData()"><i class="bi bi-cloud-download"></i> Export All</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" id="searchInput" placeholder="Search by customer..." onkeyup="filterTransactions()">
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" id="typeFilter" onchange="filterTransactions()">
+                            <option value="">All Types</option>
+                            <option value="sale">Sale</option>
+                            <option value="purchase">Purchase</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" id="paymentModeFilter" onchange="filterTransactions()">
+                            <option value="">All Payment Modes</option>
+                            <option value="cash">Cash</option>
+                            <option value="UPI">UPI</option>
+                            <option value="bank">Bank Transfer</option>
+                            <option value="card">Card</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" class="form-control" id="startDate" onchange="filterTransactions()">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" class="form-control" id="endDate" onchange="filterTransactions()">
+                    </div>
+                    <div class="col-md-1">
+                        <button class="btn btn-outline-secondary w-100" onclick="clearFilters()">
+                            <i class="bi bi-x"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Payment Mode</th>
+                                <th>Payment Status</th>
+                                <th>Date</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTable">
+                            <tr>
+                                <td colspan="8" class="text-center py-5">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let allTransactions = [];
+        let customers = [];
+
+        // Check authentication
+        fetch('/api/auth/status')
+            .then(res => {
+                if (!res.ok) window.location.href = '/login';
+            })
+            .catch(() => window.location.href = '/login');
+
+        async function loadData() {
+            try {
+                const [transactionsRes, customersRes] = await Promise.all([
+                    fetch('/api/transactions'),
+                    fetch('/api/customers')
+                ]);
+                allTransactions = await transactionsRes.json();
+                customers = await customersRes.json();
+                renderTransactions(allTransactions);
+            } catch (error) {
+                console.error('Error loading data:', error);
+            }
+        }
+
+        function renderTransactions(transactions) {
+            const tbody = document.getElementById('transactionsTable');
+            
+            if (transactions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center py-5 text-muted">No transactions found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = transactions.map(transaction => {
+                const customer = customers.find(c => c.id === transaction.customer_id);
+                const typeBadge = transaction.type === 'sale' 
+                    ? '<span class="badge bg-success">Sale</span>' 
+                    : '<span class="badge bg-danger">Purchase</span>';
+                const amountClass = transaction.type === 'sale' ? 'text-success' : 'text-danger';
+                const amountPrefix = transaction.type === 'sale' ? '+' : '-';
+                const paymentStatus = transaction.payment_status || (transaction.payment_status === undefined ? '' : transaction.payment_status);
+
+                return `
+                    <tr>
+                        <td><strong>#${transaction.id}</strong></td>
+                        <td>${customer ? customer.full_name : 'Unknown'}</td>
+                        <td>${typeBadge}</td>
+                        <td><strong class="${amountClass}">${amountPrefix}₹${parseFloat(transaction.amount).toLocaleString('en-IN')}</strong></td>
+                        <td>${transaction.payment_mode}</td>
+                        <td>${paymentStatus ? `<span class="badge ${paymentStatus === 'completed' ? 'bg-success' : 'bg-warning'}">${paymentStatus.charAt(0).toUpperCase()+paymentStatus.slice(1)}</span>` : '<span class="text-muted">-</span>'}</td>
+                        <td>${new Date(transaction.date).toLocaleDateString()}</td>
+                        <td>${transaction.remarks || '<span class="text-muted">-</span>'}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Export transactions CSV
+        function exportTransactionsCSV() {
+            if (!allTransactions || !allTransactions.length) return alert('No transactions to export');
+            const header = ['ID','Customer','Type','Amount','Payment Mode','Payment Status','Date','Remarks','Created'];
+            const rows = allTransactions.map(t => {
+                const c = customers.find(x => x.id === t.customer_id);
+                return [t.id, c ? c.full_name : '', t.type, t.amount, t.payment_mode, t.payment_status || '', formatDate(t.date), t.remarks || '', formatDate(t.created_at)];
+            });
+            const csv = toCSV([header].concat(rows));
+            downloadFile(csv, 'transactions.csv');
+        }
+
+        function printTransactions() {
+            const html = `
+                <html><head><title>Transactions</title>
+                <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+                </head><body class="p-3">` + renderTransactionsPrintHTML(allTransactions) + `</body></html>`;
+            const w = window.open('', '_blank');
+            w.document.write(html);
+            w.document.close();
+            w.print();
+        }
+
+        function renderTransactionsPrintHTML(list) {
+            if (!list || !list.length) return '<p>No transactions</p>';
+            let rows = list.map(t => {
+                const c = customers.find(x => x.id === t.customer_id);
+                return `<tr><td>#${t.id}</td><td>${c ? c.full_name : ''}</td><td>${t.type}</td><td>${t.amount}</td><td>${t.payment_mode}</td><td>${t.payment_status || ''}</td><td>${formatDate(t.date)}</td><td>${t.remarks||''}</td></tr>`;
+            }).join('');
+            return `<div class="container"><h3>Transactions</h3><table class="table table-sm table-bordered"><thead><tr><th>ID</th><th>Customer</th><th>Type</th><th>Amount</th><th>Payment Mode</th><th>Payment Status</th><th>Date</th><th>Remarks</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+        }
+
+        // CSV helpers
+        function toCSV(rows) {
+            return rows.map(r => r.map(cell => {
+                if (cell === null || cell === undefined) return '';
+                const s = String(cell).replace(/"/g, '""');
+                return '"' + s + '"';
+            }).join(',')).join('\n');
+        }
+
+        function downloadFile(content, filename) {
+            const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        function formatDate(val) {
+            if (!val) return '';
+            try {
+                const d = new Date(val);
+                if (isNaN(d.getTime())) return String(val);
+                return d.toLocaleString();
+            } catch (e) { return String(val); }
+        }
+
+        // Export all data (ZIP of CSVs)
+        async function exportAllData() {
+            try {
+                const res = await fetch('/api/export/all-csv');
+                if (!res.ok) {
+                    const txt = await res.text();
+                    return alert('Failed to export all data: ' + (txt || res.statusText));
+                }
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'export_all_csvs.zip';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            } catch (e) { alert('Export failed'); }
+        }
+
+        function filterTransactions() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const typeFilter = document.getElementById('typeFilter').value;
+            const paymentModeFilter = document.getElementById('paymentModeFilter').value;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+
+            let filtered = allTransactions.filter(transaction => {
+                const customer = customers.find(c => c.id === transaction.customer_id);
+                const customerName = customer ? customer.full_name.toLowerCase() : '';
+                
+                const matchesSearch = !searchTerm || customerName.includes(searchTerm);
+                const matchesType = !typeFilter || transaction.type === typeFilter;
+                const matchesPaymentMode = !paymentModeFilter || transaction.payment_mode === paymentModeFilter;
+                const matchesStartDate = !startDate || transaction.date >= startDate;
+                const matchesEndDate = !endDate || transaction.date <= endDate;
+                
+                return matchesSearch && matchesType && matchesPaymentMode && matchesStartDate && matchesEndDate;
+            });
+
+            // Sort by creation date descending (latest added first)
+            filtered.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            
+            renderTransactions(filtered);
+        }
+
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('typeFilter').value = '';
+            document.getElementById('paymentModeFilter').value = '';
+            document.getElementById('startDate').value = '';
+            document.getElementById('endDate').value = '';
+            renderTransactions(allTransactions);
+        }
+
+        async function logout() {
+            try {
+                await fetch('/api/logout', { method: 'POST' });
+                window.location.href = '/login';
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+
+        // Load data on page load
+        loadData();
+    </script>
+</body>
+</html>

@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tickets - Five Star Enterprises Management</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            margin: 0 0.25rem;
+            padding: 0.5rem 1rem !important;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            padding: 2rem 0;
+        }
+        
+        h1 {
+            color: #2d3748;
+            font-weight: 700;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .form-control {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+        }
+        
+        .btn {
+            border-radius: 10px;
+            padding: 0.6rem 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.875rem;
+        }
+        
+        .table {
+            margin-bottom: 0;
+        }
+        
+        .table thead th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .table tbody tr:hover {
+            background: #f8f9fa;
+            transform: scale(1.01);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+        }
+        
+        .modal-content {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0;
+            border: none;
+        }
+        
+        .modal-footer {
+            border: none;
+        }
+        
+        .btn-close {
+            filter: invert(1);
+        }
+        
+        .badge {
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .dropdown-menu {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-top: 0.25rem;
+        }
+        
+        .dropdown-item {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        /* Improved modal and form layout */
+        .modal-dialog { max-width: 900px; }
+        .form-section { border: 1px solid #e9eef7; border-radius: 10px; padding: 12px; background: #ffffff; }
+        .form-section + .form-section { margin-top: 12px; }
+        .passenger-area { border: 1px dashed #e2e8f0; border-radius: 8px; padding: 10px; background: #fcfdff; }
+        .passenger-row input, .passenger-row select { min-width: 0; }
+        .modal-title { font-size: 1.05rem; font-weight: 700; }
+        .ticket-actions { display:flex; gap:8px; align-items:center; }
+        .payment-status-spacer { margin-top: 8px; display: block; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-star-fill"></i> Five Star Enterprises
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+                <a class="nav-link" href="/customers">
+                    <i class="bi bi-people"></i> Customers
+                </a>
+                <a class="nav-link" href="/tickets">
+                    <i class="bi bi-ticket"></i> Tickets
+                </a>
+                <a class="nav-link" href="/transaction-history">
+                    <i class="bi bi-receipt"></i> Transaction History
+                </a>
+                <a class="nav-link" href="#" onclick="logout()">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="bi bi-ticket"></i> Tickets</h1>
+            <div>
+                <button class="btn btn-outline-secondary me-2" onclick="exportTicketsCSV()"><i class="bi bi-download"></i> Export CSV</button>
+                <button class="btn btn-outline-secondary me-2" onclick="printTickets()"><i class="bi bi-printer"></i> Print</button>
+                <button class="btn btn-outline-secondary me-2" onclick="exportAllData()"><i class="bi bi-cloud-download"></i> Export All</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#ticketModal" onclick="openAddModal()">
+                    <i class="bi bi-plus-circle"></i> Add Ticket
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" class="form-control border-start-0" id="searchInput" placeholder="Search tickets..." onkeyup="searchTickets()">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Customer</th>
+                                <th>Purchase Amount</th>
+                                <th>Sale Amount</th>
+                                <th>Payment Status</th>
+                                <th>Ticket Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ticketsTable">
+                            <tr>
+                                <td colspan="9" class="text-center py-5">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ticket Modal -->
+    <div class="modal fade" id="ticketModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Add Ticket</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="ticketForm">
+                        <input type="hidden" id="ticketId">
+
+                        <div class="row gx-3">
+                            <div class="col-lg-7">
+                                <div class="form-section">
+                                    <div class="mb-2">
+                                        <label class="form-label fw-bold">Title *</label>
+                                        <input type="text" class="form-control" id="title" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Customer *</label>
+                                        <div class="position-relative">
+                                            <input type="text" class="form-control" id="customerSearch" placeholder="Type customer name, phone, or email..." autocomplete="off" required>
+                                            <div id="customerDropdown" class="dropdown-menu w-100" style="max-height: 200px; overflow-y: auto; display: none;"></div>
+                                        </div>
+                                        <input type="hidden" id="customerId">
+                                        <small id="selectedCustomerName" class="text-muted d-none"></small>
+                                    </div>
+
+                                    <div class="row g-2">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold">Booking Date</label>
+                                            <input type="date" id="bookingDate" class="form-control">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold">Travel Date</label>
+                                            <input type="date" id="travelDate" class="form-control">
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-2 mt-2">
+                                        <div class="col-md-4">
+                                            <label class="form-label fw-bold">From</label>
+                                            <input type="text" id="fromSelect" class="form-control" placeholder="e.g., DELHI">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label fw-bold">To</label>
+                                            <input type="text" id="toSelect" class="form-control" placeholder="e.g., TORONTO">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label fw-bold">Via</label>
+                                            <input type="text" id="viaSelect" class="form-control" placeholder="e.g., FRANKFURT">
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 mt-3">
+                                        <label class="form-label fw-bold">Description</label>
+                                        <textarea class="form-control" id="description" rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-5">
+                                <div class="form-section">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Airline Name</label>
+                                        <input type="text" id="airlineName" class="form-control">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">PNR No</label>
+                                        <input type="text" id="pnrNo" class="form-control">
+                                    </div>
+
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <label class="form-label fw-bold">Purchase Amount</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">₹</span>
+                                                <input type="number" class="form-control" id="purchaseAmount" placeholder="0.00" step="0.01" min="0">
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-bold">Sale Amount</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">₹</span>
+                                                <input type="number" class="form-control" id="saleAmount" placeholder="0.00" step="0.01" min="0">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-2 mt-2">
+                                        <div class="col-6">
+                                            <label class="form-label fw-bold">Purchase Payment Status</label>
+                                            <select class="form-select" id="purchasePaymentStatus">
+                                                <option value="pending">Pending</option>
+                                                <option value="completed">Completed</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-bold">Sale Payment Status</label>
+                                            <select class="form-select" id="salePaymentStatus">
+                                                <option value="pending">Pending</option>
+                                                <option value="completed">Completed</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div id="passengerArea" class="mb-3 mt-3 passenger-area">
+                                        <label class="form-label fw-bold">Passengers</label>
+                                        <div class="passenger-row d-flex gap-2 mb-2">
+                                            <input type="text" class="form-control passenger-name" placeholder="Name">
+                                            <select class="form-select passenger-type">
+                                                <option>Adult</option>
+                                                <option>Child</option>
+                                                <option>Infant</option>
+                                            </select>
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button type="button" class="btn btn-outline-danger btn-sm" id="removePassengerBtn">Remove</button>
+                                            <button type="button" class="btn btn-outline-primary btn-sm" id="addPassengerBtn">Add</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Status is computed automatically from travel date -->
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <div class="ticket-actions w-100 justify-content-end">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="saveTicket()">Save Ticket</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let tickets = [];
+        let customers = [];
+        let editingId = null;
+
+        // Check authentication
+        fetch('/api/auth/status')
+            .then(res => {
+                if (!res.ok) window.location.href = '/login';
+            })
+            .catch(() => window.location.href = '/login');
+
+        async function loadData() {
+            try {
+                const [ticketsRes, customersRes] = await Promise.all([
+                    fetch('/api/tickets'),
+                    fetch('/api/customers')
+                ]);
+                tickets = await ticketsRes.json();
+                customers = await customersRes.json();
+                renderTickets(tickets);
+            } catch (error) {
+                console.error('Error loading data:', error);
+            }
+        }
+
+        // Customer search functionality
+        let selectedCustomer = null;
+
+        const customerSearch = document.getElementById('customerSearch');
+        const customerDropdown = document.getElementById('customerDropdown');
+        const selectedCustomerId = document.getElementById('customerId');
+        const selectedCustomerName = document.getElementById('selectedCustomerName');
+
+        customerSearch.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            
+            if (searchTerm.length < 2) {
+                customerDropdown.style.display = 'none';
+                selectedCustomerId.value = '';
+                selectedCustomer = null;
+                selectedCustomerName.classList.add('d-none');
+                return;
+            }
+
+            const filtered = customers.filter(c => 
+                c.full_name.toLowerCase().includes(searchTerm) ||
+                (c.phone && c.phone.includes(searchTerm)) ||
+                (c.email && c.email.toLowerCase().includes(searchTerm))
+            );
+
+            if (filtered.length === 0) {
+                customerDropdown.innerHTML = '<div class="dropdown-item text-muted">No customers found</div>';
+                customerDropdown.style.display = 'block';
+                return;
+            }
+
+            customerDropdown.innerHTML = filtered.slice(0, 5).map(customer => `
+                <div class="dropdown-item" onclick="selectCustomer(${customer.id}, '${customer.full_name.replace(/'/g, "\\'")}')">
+                    <strong>${customer.full_name}</strong><br>
+                    <small class="text-muted">${customer.phone || 'No phone'} | ${customer.email || 'No email'}</small>
+                </div>
+            `).join('');
+
+            customerDropdown.style.display = 'block';
+        });
+
+        function selectCustomer(id, name) {
+            selectedCustomer = { id, name };
+            selectedCustomerId.value = id;
+            customerSearch.value = name;
+            customerDropdown.style.display = 'none';
+            selectedCustomerName.innerHTML = `<i class="bi bi-check-circle text-success"></i> Selected: <strong>${name}</strong>`;
+            selectedCustomerName.classList.remove('d-none');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!customerSearch.contains(e.target) && !customerDropdown.contains(e.target)) {
+                customerDropdown.style.display = 'none';
+            }
+        });
+
+        function renderTickets(ticketList) {
+            const tbody = document.getElementById('ticketsTable');
+            
+            if (ticketList.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" class="text-center py-5 text-muted">No tickets found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = ticketList.map(ticket => {
+                const customer = customers.find(c => c.id === ticket.customer_id);
+                const statusBadge = getStatusBadge(ticket.status);
+                
+                const routeInfo = (ticket.from_city || '') + (ticket.to_city ? ' → ' + ticket.to_city : '') + (ticket.via_city ? ' (via ' + ticket.via_city + ')' : '');
+                const dates = (ticket.booking_date ? 'Booked: ' + ticket.booking_date : '') + (ticket.travel_date ? '<br>Travel: ' + ticket.travel_date : '');
+                const pCount = ticket.passengers ? (typeof ticket.passengers === 'string' ? JSON.parse(ticket.passengers).length : ticket.passengers.length) : 0;
+                
+                // Purchase amount display
+                const purchaseAmountDisplay = ticket.purchase_amount > 0 
+                    ? `<strong>₹${parseFloat(ticket.purchase_amount).toFixed(2)}</strong>${ticket.purchase_transaction_id ? ' <i class="bi bi-check-circle text-success" title="Purchase transaction created"></i>' : ''}`
+                    : '<span class="text-muted">-</span>';
+                
+                // Sale amount display
+                const saleAmountDisplay = ticket.sale_amount > 0
+                    ? `<strong>₹${parseFloat(ticket.sale_amount).toFixed(2)}</strong>${ticket.sale_transaction_id ? ' <i class="bi bi-check-circle text-success" title="Sale transaction created"></i>' : ''}`
+                    : '<span class="text-muted">-</span>';
+                
+                // Payment status badges
+                const purchaseStatusBadge = ticket.purchase_amount > 0 
+                    ? `<span class="badge ${ticket.purchase_payment_status === 'completed' ? 'bg-success' : 'bg-warning'}">Purchase: ${ticket.purchase_payment_status === 'completed' ? 'Completed' : 'Pending'}</span>`
+                    : '';
+                const saleStatusBadge = ticket.sale_amount > 0
+                    ? `<span class="badge ${ticket.sale_payment_status === 'completed' ? 'bg-success' : 'bg-warning'}">Sale: ${ticket.sale_payment_status === 'completed' ? 'Completed' : 'Pending'}</span>`
+                    : '';
+                const paymentStatusDisplay = (purchaseStatusBadge || saleStatusBadge) 
+                    ? `${purchaseStatusBadge}${saleStatusBadge ? '<div class="payment-status-spacer">' + saleStatusBadge + '</div>' : ''}`
+                    : '<span class="text-muted">-</span>';
+                
+                return `
+                    <tr>
+                        <td><strong>#${ticket.id}</strong></td>
+                        <td>
+                            <strong>${ticket.title}</strong>
+                            <div class="text-muted small">${ticket.airline_name ? ticket.airline_name + (ticket.pnr_no ? ' • PNR: ' + ticket.pnr_no : '') : ''}</div>
+                            <div class="text-muted small">${routeInfo}</div>
+                        </td>
+                        <td>${customer ? customer.full_name : 'Unknown'}</td>
+                        <td>${purchaseAmountDisplay}</td>
+                        <td>${saleAmountDisplay}</td>
+                        <td>${paymentStatusDisplay}</td>
+                        <td>${statusBadge}</td>
+                        <td>${new Date(ticket.created_at).toLocaleDateString()}${dates ? '<div class="text-muted small">' + dates + '</div>' : ''}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary me-1" onclick="editTicket(${ticket.id})">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteTicket(${ticket.id})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function getStatusBadge(status) {
+            const badges = {
+                'open': '<span class="badge bg-success">Open</span>',
+                'in-progress': '<span class="badge bg-warning">In Progress</span>',
+                'closed': '<span class="badge bg-secondary">Closed</span>'
+            };
+            return badges[status] || '<span class="badge bg-secondary">Unknown</span>';
+        }
+
+        function searchTickets() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = tickets.filter(ticket => {
+                const customerName = customers.find(c => c.id === ticket.customer_id)?.full_name || '';
+                const airline = (ticket.airline_name || '') + ' ' + (ticket.pnr_no || '');
+                const route = (ticket.from_city || '') + ' ' + (ticket.to_city || '') + ' ' + (ticket.via_city || '');
+                const pax = ticket.passengers ? JSON.stringify(ticket.passengers) : '';
+                return (
+                    (ticket.title || '').toLowerCase().includes(searchTerm) ||
+                    (ticket.description || '').toLowerCase().includes(searchTerm) ||
+                    customerName.toLowerCase().includes(searchTerm) ||
+                    airline.toLowerCase().includes(searchTerm) ||
+                    route.toLowerCase().includes(searchTerm) ||
+                    pax.toLowerCase().includes(searchTerm)
+                );
+            });
+            renderTickets(filtered);
+        }
+
+        // Export tickets as CSV
+        function exportTicketsCSV() {
+            if (!tickets || !tickets.length) return alert('No tickets to export');
+            const header = ['ID','Title','Customer','Airline','PNR','From','To','Via','Booking Date','Travel Date','Purchase Amount','Sale Amount','Status','Passengers','Created'];
+            const rows = tickets.map(t => {
+                const customer = customers.find(c => c.id === t.customer_id);
+                const pax = t.passengers ? (typeof t.passengers === 'string' ? t.passengers : JSON.stringify(t.passengers)) : '';
+                return [t.id, t.title, customer ? customer.full_name : '', t.airline_name || '', t.pnr_no || '', t.from_city || '', t.to_city || '', t.via_city || '', formatDate(t.booking_date), formatDate(t.travel_date), t.purchase_amount || 0, t.sale_amount || 0, t.status || '', pax, formatDate(t.created_at)];
+            });
+            const csv = toCSV([header].concat(rows));
+            downloadFile(csv, 'tickets.csv');
+        }
+
+        function printTickets() {
+            const html = `
+                <html><head><title>Tickets</title>
+                <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+                </head><body class="p-3">` + renderTicketsPrintHTML(tickets) + `</body></html>`;
+            const w = window.open('', '_blank');
+            w.document.write(html);
+            w.document.close();
+            w.print();
+        }
+
+        function renderTicketsPrintHTML(list) {
+            if (!list || !list.length) return '<p>No tickets</p>';
+            let rows = list.map(t => {
+                const c = customers.find(x => x.id === t.customer_id);
+                const pax = t.passengers ? (typeof t.passengers === 'string' ? t.passengers : JSON.stringify(t.passengers)) : '';
+                return `<tr><td>#${t.id}</td><td>${t.title}</td><td>${c ? c.full_name : ''}</td><td>${t.airline_name || ''}</td><td>${t.pnr_no || ''}</td><td>${t.from_city||''}</td><td>${t.to_city||''}</td><td>${t.via_city||''}</td><td>${formatDate(t.booking_date)||''}</td><td>${formatDate(t.travel_date)||''}</td><td>${t.purchase_amount||0}</td><td>${t.sale_amount||0}</td><td>${t.status||''}</td><td>${pax}</td></tr>`;
+            }).join('');
+            return `<div class="container"><h3>Tickets</h3><table class="table table-sm table-bordered"><thead><tr><th>ID</th><th>Title</th><th>Customer</th><th>Airline</th><th>PNR</th><th>From</th><th>To</th><th>Via</th><th>Booking</th><th>Travel</th><th>Purchase</th><th>Sale</th><th>Status</th><th>Passengers</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+        }
+
+        function openAddModal() {
+            editingId = null;
+            document.getElementById('modalTitle').textContent = 'Add Ticket';
+            document.getElementById('ticketForm').reset();
+            
+            // Reset customer search
+            selectedCustomer = null;
+            selectedCustomerId.value = '';
+            customerSearch.value = '';
+            selectedCustomerName.classList.add('d-none');
+        }
+
+        function editTicket(id) {
+            const ticket = tickets.find(t => t.id === id);
+            if (!ticket) return;
+
+            editingId = id;
+            document.getElementById('modalTitle').textContent = 'Edit Ticket';
+            document.getElementById('title').value = ticket.title;
+
+            // Set customer search field
+            const customer = customers.find(c => c.id === ticket.customer_id);
+            if (customer) {
+                selectCustomer(customer.id, customer.full_name);
+            }
+
+            document.getElementById('description').value = ticket.description || '';
+            document.getElementById('purchaseAmount').value = ticket.purchase_amount || '';
+            document.getElementById('purchasePaymentStatus').value = ticket.purchase_payment_status || 'pending';
+            document.getElementById('saleAmount').value = ticket.sale_amount || '';
+            document.getElementById('salePaymentStatus').value = ticket.sale_payment_status || 'pending';
+            document.getElementById('airlineName').value = ticket.airline_name || '';
+            document.getElementById('pnrNo').value = ticket.pnr_no || '';
+            document.getElementById('bookingDate').value = ticket.booking_date || '';
+            document.getElementById('travelDate').value = ticket.travel_date || '';
+            document.getElementById('fromSelect').value = ticket.from_city || '';
+            document.getElementById('toSelect').value = ticket.to_city || '';
+            document.getElementById('viaSelect').value = ticket.via_city || '';
+
+            // Populate passengers if available
+            const passengerArea = document.getElementById('passengerArea');
+            const rows = passengerArea.querySelectorAll('.passenger-row');
+            rows.forEach(r => r.remove());
+            if (ticket.passengers) {
+                try {
+                    const pList = typeof ticket.passengers === 'string' ? JSON.parse(ticket.passengers) : ticket.passengers;
+                    (pList.length ? pList : []).forEach(p => addPassenger(p.name || '', p.type || 'Adult'));
+                } catch (e) {
+                    addPassenger();
+                }
+            } else {
+                addPassenger();
+            }
+
+            new bootstrap.Modal(document.getElementById('ticketModal')).show();
+        }
+
+        function addPassenger(name = '', type = 'Adult') {
+            const container = document.getElementById('passengerArea');
+            const row = document.createElement('div');
+            row.className = 'passenger-row d-flex gap-2 mb-2';
+            row.innerHTML = `
+                <input type="text" class="form-control passenger-name" placeholder="Name" value="${name}">
+                <select class="form-select passenger-type">
+                    <option ${type === 'Adult' ? 'selected' : ''}>Adult</option>
+                    <option ${type === 'Child' ? 'selected' : ''}>Child</option>
+                    <option ${type === 'Infant' ? 'selected' : ''}>Infant</option>
+                </select>
+            `;
+            // insert before the buttons (which are last child)
+            const buttons = container.querySelector('.d-flex.gap-2');
+            container.insertBefore(row, buttons);
+        }
+
+        function removePassenger() {
+            const container = document.getElementById('passengerArea');
+            const rows = container.querySelectorAll('.passenger-row');
+            if (rows.length > 1) rows[rows.length - 1].remove();
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target && e.target.id === 'addPassengerBtn') addPassenger();
+            if (e.target && e.target.id === 'removePassengerBtn') removePassenger();
+        });
+
+        // Utility: convert array-of-arrays to CSV string
+        function toCSV(rows) {
+            return rows.map(r => r.map(cell => {
+                if (cell === null || cell === undefined) return '';
+                const s = String(cell).replace(/"/g, '""');
+                return '"' + s + '"';
+            }).join(',')).join('\n');
+        }
+
+        function downloadFile(content, filename) {
+            const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        function formatDate(val) {
+            if (!val) return '';
+            try {
+                const d = new Date(val);
+                if (isNaN(d.getTime())) return String(val);
+                return d.toLocaleString();
+            } catch (e) { return String(val); }
+        }
+
+        // Export all data (ZIP of CSVs)
+        async function exportAllData() {
+            try {
+                const res = await fetch('/api/export/all-csv');
+                if (!res.ok) {
+                    const txt = await res.text();
+                    return alert('Failed to export all data: ' + (txt || res.statusText));
+                }
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'export_all_csvs.zip';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            } catch (e) { alert('Export failed'); }
+        }
+
+        async function saveTicket() {
+            const form = document.getElementById('ticketForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            if (!selectedCustomerId.value) {
+                alert('Please select a customer first');
+                return;
+            }
+
+            const purchaseAmount = parseFloat(document.getElementById('purchaseAmount').value) || 0;
+            const saleAmount = parseFloat(document.getElementById('saleAmount').value) || 0;
+
+            // collect passengers
+            const passengerRows = Array.from(document.querySelectorAll('.passenger-row'));
+            const passengers = passengerRows.map(r => ({
+                name: r.querySelector('.passenger-name')?.value || '',
+                type: r.querySelector('.passenger-type')?.value || 'Adult'
+            })).filter(p => p.name.trim() !== '');
+
+                const ticketData = {
+                title: document.getElementById('title').value,
+                customer_id: parseInt(selectedCustomerId.value),
+                description: document.getElementById('description').value,
+                purchase_amount: purchaseAmount > 0 ? purchaseAmount : undefined,
+                purchase_payment_status: document.getElementById('purchasePaymentStatus').value || 'pending',
+                sale_amount: saleAmount > 0 ? saleAmount : undefined,
+                sale_payment_status: document.getElementById('salePaymentStatus').value || 'pending',
+                airline_name: document.getElementById('airlineName').value || null,
+                pnr_no: document.getElementById('pnrNo').value || null,
+                booking_date: document.getElementById('bookingDate').value || null,
+                travel_date: document.getElementById('travelDate').value || null,
+                from_city: document.getElementById('fromSelect').value || null,
+                to_city: document.getElementById('toSelect').value || null,
+                via_city: document.getElementById('viaSelect').value || null,
+                passengers: passengers.length ? passengers : undefined
+            };
+
+            try {
+                const url = editingId ? `/api/tickets/${editingId}` : '/api/tickets';
+                const method = editingId ? 'PUT' : 'POST';
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(ticketData)
+                });
+
+                if (response.ok) {
+                    bootstrap.Modal.getInstance(document.getElementById('ticketModal')).hide();
+                    const resJson = await response.json().catch(() => null);
+                    // notify other pages/components that transactions may have changed for this customer
+                    try {
+                        window.dispatchEvent(new CustomEvent('transactionsUpdated', { detail: { customer_id: ticketData.customer_id } }));
+                    } catch (e) {}
+                    loadData();
+                } else {
+                    const err = await response.json().catch(() => null);
+                    alert('Error saving ticket' + (err?.error ? ': ' + err.error : ''));
+                }
+            } catch (error) {
+                console.error('Error saving ticket:', error);
+                alert('Error saving ticket');
+            }
+        }
+
+        async function deleteTicket(id) {
+            if (!confirm('Are you sure you want to delete this ticket?')) return;
+
+            try {
+                const response = await fetch(`/api/tickets/${id}`, { method: 'DELETE' });
+                if (response.ok) {
+                    // refresh ticket list and notify other components that transactions changed
+                    loadData();
+                    try { window.dispatchEvent(new CustomEvent('transactionsUpdated')); } catch (e) {}
+                } else {
+                    alert('Error deleting ticket');
+                }
+            } catch (error) {
+                console.error('Error deleting ticket:', error);
+                alert('Error deleting ticket');
+            }
+        }
+
+        async function logout() {
+            try {
+                await fetch('/api/logout', { method: 'POST' });
+                window.location.href = '/login';
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+
+        // Load data on page load
+        loadData();
+    </script>
+</body>
+</html>
